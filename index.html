@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7C77 ক্যাসিনো</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE5F0 0%, #FFF0F8 50%, #FFE5F0 100%);
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .balance {
+            background: rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-login {
+            background: white;
+            color: #FF69B4;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .banner {
+            width: calc(100% - 40px);
+            height: 180px;
+            margin: 15px 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .jackpot {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            margin: 15px 20px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+            animation: glow 1.5s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(255, 215, 0, 0.7); }
+        }
+
+        .jackpot-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #FF69B4;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .cat-btn.active {
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            color: white;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .game-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 100px;
+            position: relative;
+        }
+
+        .game-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .game-name {
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .social-icons {
+            position: fixed;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 99;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-size: 24px;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .fb { background: #1877F2; }
+        .tg { background: #0088cc; }
+        .wa { background: #25D366; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px 15px;
+            color: #999;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            color: #FF69B4;
+        }
+
+        .nav-icon {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .nav-home {
+            position: relative;
+            top: -20px;
+        }
+
+        .nav-home .nav-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .auth-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF69B4;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #FFE5F0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #FF69B4;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #FF69B4, #FFD700);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: #FF69B4;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .page-container {
+            padding: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: #FF69B4;
+            border: 2px solid #FF69B4;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .game-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: black;
+            z-index: 200;
+            display: none;
+        }
+
+        .game-area.active {
+            display: block;
+        }
+
+        #gameIframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 201;
+        }
+
+        .sound-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 98;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .sound-toggle.muted {
+            background: #f0f0f0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- সাউন্ড টগল বাটন -->
+    <div class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</div>
+
+    <!-- লগইন পেজ -->
+    <div class="page active" id="loginPage">
+        <div class="auth-page">
+            <div class="auth-box">
+                <div class="auth-title">7C77 ক্যাসিনো</div>
+                <div class="input-group">
+                    <label>ফোন নম্বর / ইমেইল</label>
+                    <input type="text" id="loginUser" placeholder="আপনার ফোন বা ইমেইল লিখুন">
+                </div>
+                <div class="input-group">
+                    <label>পাসওয়ার্ড</label>
+                    <input type="password" id="loginPass" placeholder="পাসওয়ার্ড লিখুন">
+                </div>
+                <button class="btn-primary" onclick="doLogin()">লগইন করুন</button>
+                <div class="auth-link">
+                    নতুন ইউজার? <a onclick="showPage('registerPage')">রেজিস্ট্রেশন করুন</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- রেজিস্টার পেজ -->
+    <div class="page" id="registerPage">
+        <div class="auth-page">
+            <div class="auth-box">
+                <div class="auth-title">রেজিস্ট্রেশন</div>
+                <div class="input-group">
+                    <label>নাম</label>
+                    <input type="text" id="regName" placeholder="আপনার নাম">
+                </div>
+                <div class="input-group">
+                    <label>ফোন নম্বর</label>
+                    <input type="text" id="regPhone" placeholder="01XXXXXXXXX">
+                </div>
+                <div class="input-group">
+                    <label>ইমেইল</label>
+                    <input type="email" id="regEmail" placeholder="email@example.com">
+                </div>
+                <div class="input-group">
+                    <label>পাসওয়ার্ড</label>
+                    <input type="password" id="regPass" placeholder="পাসওয়ার্ড">
+                </div>
+                <button class="btn-primary" onclick="doRegister()">রেজিস্টার করুন</button>
+                <div class="auth-link">
+                    আগে থেকে অ্যাকাউন্ট আছে? <a onclick="showPage('loginPage')">লগইন করুন</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- হোম পেজ -->
+    <div class="page" id="homePage">
+        <div class="header">
+            <div class="logo">7C77</div>
+            <div class="header-right">
+                <div class="balance">৳ <span id="userBalance">0</span></div>
+                <button class="btn-login" onclick="showPage('profilePage')">বিবরণ</button>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="images/Tha.png" alt="Banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="banner-placeholder" style="display:none;">
+                🎰 বিশাল স্বাগত বোনাস 🎰
+            </div>
+        </div>
+
+        <div class="jackpot">
+            <div style="font-size:16px; margin-bottom:5px;">🎰 জ্যাকপট পুল</div>
+            <div class="jackpot-amount" id="jackpotAmount">৳ 5,47,896</div>
+        </div>
+
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterGames('all')">সব</button>
+            <button class="cat-btn" onclick="filterGames('hot')">🔥 গরম</button>
+            <button class="cat-btn" onclick="filterGames('slot')">🎰 স্লট</button>
+            <button class="cat-btn" onclick="filterGames('fish')">🐟 মাছ ধরা</button>
+            <button class="cat-btn" onclick="filterGames('live')">🎥 লাইভ ক্যাসিনো</button>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <div class="social-icons">
+            <div class="social-icon fb" onclick="openSocialLink('facebook')" title="Facebook">f</div>
+            <div class="social-icon tg" onclick="openSocialLink('telegram')" title="Telegram">T</div>
+            <div class="social-icon wa" onclick="openSocialLink('whatsapp')" title="WhatsApp">W</div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="openPayment('deposit')">
+                <div class="nav-icon">💰</div>
+                <div>ডিপোজিট</div>
+            </div>
+            <div class="nav-item" onclick="openPayment('withdraw')">
+                <div class="nav-icon">💵</div>
+                <div>উইথড্র</div>
+            </div>
+            <div class="nav-item nav-home active" onclick="showPage('homePage')">
+                <div class="nav-icon">🏠</div>
+            </div>
+            <div class="nav-item" onclick="showPage('profilePage')">
+                <div class="nav-icon">📧</div>
+                <div>মেইল</div>
+            </div>
+            <div class="nav-item" onclick="showPage('profilePage')">
+                <div class="nav-icon">👤</div>
+                <div>সদস্য</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রোফাইল পেজ -->
+    <div class="page" id="profilePage">
+        <div class="header">
+            <div class="logo">প্রোফাইল</div>
+            <button class="btn-login" onclick="showPage('homePage')">হোম</button>
+        </div>
+        <div class="page-container">
+            <div class="info-card">
+                <h3 style="color:#FF69B4; margin-bottom:15px;">👤 ইউজার তথ্য</h3>
+                <div class="info-row">
+                    <span>নাম:</span>
+                    <span id="userName">-</span>
+                </div>
+                <div class="info-row">
+                    <span>ফোন:</span>
+                    <span id="userPhone">-</span>
+                </div>
+                <div class="info-row">
+                    <span>ব্যালেন্স:</span>
+                    <span style="color:#FFD700; font-weight:bold;">৳ <span id="profileBalance">0</span></span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="openPayment('deposit')">💰 ডিপোজিট করুন</button>
+            <button class="btn-primary" style="margin-top:10px;" onclick="openPayment('withdraw')">💵 উইথড্র করুন</button>
+            <button class="btn-primary" style="background:linear-gradient(135deg, #999, #666); margin-top:10px;" onclick="doLogout()">🚪 লগআউট</button>
+        </div>
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="openPayment('deposit')">
+                <div class="nav-icon">💰</div>
+                <div>ডিপোজিট</div>
+            </div>
+            <div class="nav-item" onclick="openPayment('withdraw')">
+                <div class="nav-icon">💵</div>
+                <div>উইথড্র</div>
+            </div>
+            <div class="nav-item nav-home" onclick="showPage('homePage')">
+                <div class="nav-icon">🏠</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">📧</div>
+                <div>মেইল</div>
+            </div>
+            <div class="nav-item active" onclick="showPage('profilePage')">
+                <div class="nav-icon">👤</div>
+                <div>সদস্য</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- গেম/পেমেন্ট এরিয়া -->
+    <div class="game-area" id="gameArea">
+        <button class="close-game" onclick="closeGame()">✕ বন্ধ করুন</button>
+        <iframe id="gameIframe" src=""></iframe>
+    </div>
+
+    <script>
+        // ==================== কনফিগারেশন ====================
+        const SOCIAL_LINKS = {
+            facebook: 'https://facebook.com/your-page',
+            telegram: 'https://t.me/your-channel',
+            whatsapp: 'https://wa.me/8801XXXXXXXXX'
+        };
+
+        // ==================== গ্লোবাল ভেরিয়েবল ====================
+        let soundEnabled = true;
+        let currentUser = null;
+        let currentCategory = 'all';
+
+        // গেম লিস্ট
+        const games = [
+            {name: 'Coin Flip', file: 'coin-index.html', category: 'hot', thumb: 'coin-flip.png'},
+            {name: 'Aviator', file: 'aviator-index.html', category: 'hot', thumb: 'aviator.png'},
+            {name: 'Color Prediction', file: 'color-index.html', category: 'hot', thumb: 'color-prediction.png'},
+            {name: 'Roulette', file: 'roulette-index.html', category: 'slot', thumb: 'roulette.png'},
+            {name: 'Dice', file: 'dice-index.html', category: 'slot', thumb: 'dice.png'},
+            {name: 'Slot Machine', file: 'slots-index.html', category: 'slot', thumb: 'slot-machine.png'},
+            {name: 'Blackjack', file: 'blackjack-index.html', category: 'live', thumb: 'blackjack.png'},
+            {name: 'Poker', file: 'poker-index.html', category: 'live', thumb: 'poker.png'},
+            {name: 'Baccarat', file: 'baccarat-index.html', category: 'live', thumb: 'baccarat.png'},
+            {name: 'Fishing Game', file: 'fishing-index.html', category: 'fish', thumb: 'fishing-game.png'},
+            {name: 'Dragon Tiger', file: 'dragon-index.html', category: 'live', thumb: 'dragon-tiger.png'},
+            {name: 'Mines', file: 'mines-index.html', category: 'slot', thumb: 'mines.png'},
+            {name: 'Plinko', file: 'plinko-index.html', category: 'slot', thumb: 'plinko.png'},
+            {name: 'Crash', file: 'crash-index.html', category: 'hot', thumb: 'crash.png'},
+            {name: 'Wheel Fortune', file: 'wheel-index.html', category: 'slot', thumb: 'wheel-fortune.png'},
+            {name: 'Keno', file: 'keno-index.html', category: 'slot', thumb: 'keno.png'},
+            {name: 'Teen Patti', file: 'teen-patti-index.html', category: 'live', thumb: 'teen-patti.png'},
+            {name: 'Andar Bahar', file: 'andar-bahar-index.html', category: 'live', thumb: 'andar-bahar.png'},
+            {name: '7 Up Down', file: 'seven-up-index.html', category: 'slot', thumb: 'seven-up-down.png'},
+            {name: 'Limbo', file: 'limbo-index.html', category: 'hot', thumb: 'limbo.png'}
+        ];
+
+        // ==================== সাউন্ড সিস্টেম ====================
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const toggle = document.getElementById('soundToggle');
+            
+            if (soundEnabled) {
+                toggle.textContent = '🔊';
+                toggle.classList.remove('muted');
+            } else {
+                toggle.textContent = '🔇';
+                toggle.classList.add('muted');
+            }
+            
+            localStorage.setItem('soundEnabled', soundEnabled);
+        }
+
+        // ==================== পেজ নেভিগেশন ====================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            // নেভ আইটেম আপডেট করুন
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        // ==================== লগইন সিস্টেম (localStorage ভিত্তিক) ====================
+        function doLogin() {
+            const username = document.getElementById('loginUser').value.trim();
+            const password = document.getElementById('loginPass').value.trim();
+            
+            if (!username || !password) {
+                alert('❌ দয়া করে ইউজার এবং পাসওয়ার্ড লিখুন');
+                return;
+            }
+
+            // localStorage থেকে ইউজার খুঁজুন
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            if (users[username] && users[username].password === password) {
+                // লগইন সফল
+                currentUser = users[username];
+                localStorage.setItem('currentUser', username);
+                localStorage.setItem('loggedIn', 'true');
+                
+                updateUserInterface();
+                alert('✅ লগইন সফল! স্বাগতম 7C77 ক্যাসিনোতে!');
+                showPage('homePage');
+                loadGames();
+                startJackpotAnimation();
+            } else {
+                alert('❌ ভুল ইউজার নাম বা পাসওয়ার্ড!');
+            }
+        }
+
+        function doRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPass').value.trim();
+            
+            if (!name || !phone || !email || !password) {
+                alert('❌ দয়া করে সব তথ্য পূরণ করুন');
+                return;
+            }
+
+            // নতুন ইউজার তৈরি করুন
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            // চেক করুন ইউজার আগে থেকে আছে কিনা
+            if (users[email]) {
+                alert('❌ এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে!');
+                return;
+            }
+            
+            // নতুন ইউজার সেভ করুন (ডিফল্ট ব্যালেন্স ২০ টাকা)
+            users[email] = {
+                name: name,
+                phone: phone,
+                email: email,
+                password: password,
+                balance: 20,
+                createdAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('✅ রেজিস্ট্রেশন সফল! এখন লগইন করুন।');
+            showPage('loginPage');
+        }
+
+        function doLogout() {
+            if (confirm('আপনি কি লগআউট করতে চান?')) {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('loggedIn');
+                alert('✅ লগআউট সফল!');
+                showPage('loginPage');
+            }
+        }
+
+        // অটো লগইন চেক করুন
+        function checkAutoLogin() {
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('currentUser');
+            
+            if (loggedIn === 'true' && username) {
+                const users = JSON.parse(localStorage.getItem('users') || '{}');
+                if (users[username]) {
+                    currentUser = users[username];
+                    updateUserInterface();
+                    showPage('homePage');
+                    loadGames();
+                    startJackpotAnimation();
+                }
+            }
+        }
+
+        // ==================== ইউজার ইন্টারফেস আপডেট ====================
+        function updateUserInterface() {
+            if (!currentUser) return;
+            
+            const balance = currentUser.balance || 0;
+            
+            document.getElementById('userBalance').textContent = formatNumber(balance);
+            document.getElementById('profileBalance').textContent = formatNumber(balance);
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userPhone').textContent = currentUser.phone;
+        }
+
+        // ব্যালেন্স আপডেট করুন localStorage-এ
+        function updateBalance(newBalance) {
+            if (!currentUser) return;
+            
+            currentUser.balance = newBalance;
+            
+            // localStorage আপডেট করুন
+            const username = localStorage.getItem('currentUser');
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            if (users[username]) {
+                users[username].balance = newBalance;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            // UI আপডেট করুন
+            updateUserInterface();
+        }
+
+        // ==================== পেমেন্ট সিস্টেম ====================
+        function openPayment(type) {
+            if (!currentUser) {
+                alert('❌ দয়া করে প্রথমে লগইন করুন');
+                return;
+            }
+            
+            const gameArea = document.getElementById('gameArea');
+            const iframe = document.getElementById('gameIframe');
+            
+            const balance = currentUser.balance || 0;
+            
+            if (type === 'deposit') {
+                iframe.src = `payment/deposit.html?balance=${balance}`;
+            } else if (type === 'withdraw') {
+                iframe.src = `payment/withdraw.html?balance=${balance}`;
+            }
+            
+            gameArea.classList.add('active');
+        }
+
+        // ==================== গেম লোড ====================
+        function loadGame(file, gameName) {
+            if (!currentUser) {
+                alert('❌ দয়া করে প্রথমে লগইন করুন');
+                return;
+            }
+            
+            const gameArea = document.getElementById('gameArea');
+            const iframe = document.getElementById('gameIframe');
+            
+            const balance = currentUser.balance || 0;
+            iframe.src = `games/${file}?balance=${balance}`;
+            gameArea.classList.add('active');
+        }
+
+        function closeGame() {
+            const gameArea = document.getElementById('gameArea');
+            const iframe = document.getElementById('gameIframe');
+            
+            gameArea.classList.remove('active');
+            iframe.src = '';
+        }
+
+        // ==================== গেম গ্রিড লোড ====================
+        function loadGames() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            
+            games.forEach(game => {
+                if (currentCategory === 'all' || game.category === currentCategory) {
+                    const card = document.createElement('div');
+                    card.className = 'game-card';
+                    card.onclick = () => loadGame(game.file, game.name);
+                    card.innerHTML = `
+                        <div class="game-thumb">
+                            <img src="images/${game.thumb}" alt="${game.name}" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="game-thumb-placeholder" style="display:none;">${game.name}</div>
+                        </div>
+                        <div class="game-name">${game.name}</div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        function filterGames(category) {
+            currentCategory = category;
+            loadGames();
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // ==================== সোশ্যাল লিংক ====================
+        function openSocialLink(platform) {
+            const url = SOCIAL_LINKS[platform];
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // ==================== জ্যাকপট অ্যানিমেশন ====================
+        function startJackpotAnimation() {
+            const jackpotEl = document.getElementById('jackpotAmount');
+            let amount = 547896;
+            
+            setInterval(() => {
+                amount += Math.floor(Math.random() * 100);
+                jackpotEl.textContent = '৳ ' + formatNumber(amount);
+            }, 3000);
+        }
+
+        // ==================== ইউটিলিটি ফাংশন ====================
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // ==================== postMessage লিসেনার (ব্যালেন্স সিঙ্ক) ====================
+        window.addEventListener('message', function(event) {
+            // নিরাপত্তার জন্য origin চেক করতে পারেন (optional)
+            // if (event.origin !== window.location.origin) return;
+            
+            const data = event.data;
+            
+            if (data.type === 'updateBalance') {
+                // নতুন ব্যালেন্স সেট করুন
+                updateBalance(data.amount);
+                console.log('ব্যালেন্স আপডেট হয়েছে:', data.amount);
+            } 
+            else if (data.type === 'addBalance') {
+                // বর্তমান ব্যালেন্সে যোগ করুন
+                const currentBalance = currentUser ? currentUser.balance : 0;
+                const newBalance = currentBalance + data.amount;
+                updateBalance(newBalance);
+                console.log('ব্যালেন্স যোগ হয়েছে:', data.amount);
+            }
+            else if (data.type === 'subtractBalance') {
+                // বর্তমান ব্যালেন্স থেকে বিয়োগ করুন
+                const currentBalance = currentUser ? currentUser.balance : 0;
+                const newBalance = Math.max(0, currentBalance - data.amount);
+                updateBalance(newBalance);
+                console.log('ব্যালেন্স বিয়োগ হয়েছে:', data.amount);
+            }
+        });
+
+        // ==================== ইনিশিয়ালাইজ ====================
+        window.onload = function() {
+            console.log('🎰 7C77 Casino App Loaded');
+            console.log('📁 ফাইল স্ট্রাকচার:');
+            console.log('  ├── images/Tha.png (ব্যানার)');
+            console.log('  ├── images/[game-name].png (গেম থাম্বনেইল)');
+            console.log('  ├── games/[game-name]-index.html (গেম ফাইল)');
+            console.log('  ├── payment/deposit.html (ডিপোজিট পেজ)');
+            console.log('  └── payment/withdraw.html (উইথড্র পেজ)');
+            console.log('');
+            console.log('💡 postMessage ব্যবহার:');
+            console.log('  • updateBalance: window.parent.postMessage({type: "updateBalance", amount: 500}, "*")');
+            console.log('  • addBalance: window.parent.postMessage({type: "addBalance", amount: 100}, "*")');
+            console.log('  • subtractBalance: window.parent.postMessage({type: "subtractBalance", amount: 50}, "*")');
+            console.log('');
+            console.log('✅ localStorage সিস্টেম সক্রিয়');
+            console.log('✅ ডিফল্ট ব্যালেন্স: ২০ টাকা');
+            
+            // সাউন্ড সেটিং লোড করুন
+            const savedSound = localStorage.getItem('soundEnabled');
+            if (savedSound === 'false') {
+                soundEnabled = false;
+                document.getElementById('soundToggle').textContent = '🔇';
+                document.getElementById('soundToggle').classList.add('muted');
+            }
+            
+            // অটো লগইন চেক করুন
+            checkAutoLogin();
+            
+            // লগইন পেজে এন্টার কী সাপোর্ট
+            const loginPass = document.getElementById('loginPass');
+            if (loginPass) {
+                loginPass.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        doLogin();
+                    }
+                });
+            }
+            
+            console.log('✅ অ্যাপ প্রস্তুত!');
+        };
+    </script>
+</body>
+</html>
